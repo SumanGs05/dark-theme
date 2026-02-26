@@ -1,0 +1,45 @@
+/*
+ * Injected at document_start to eliminate white flash.
+ * The html[data-dark-mode="on"] selector ensures styles only apply
+ * when the content script has confirmed dark mode is active.
+ * The html:not([data-dark-mode]) selector provides an eager default
+ * so inversion kicks in before JS even runs — removed only if disabled.
+ */
+
+html:not([data-dark-mode="off"]) {
+  background-color: #1a1a1a !important;
+  color-scheme: dark !important;
+}
+
+html[data-dark-mode="on"],
+html:not([data-dark-mode]) {
+  filter: invert(1) hue-rotate(180deg) !important;
+  -webkit-filter: invert(1) hue-rotate(180deg) !important;
+  color-scheme: dark !important;
+  background-color: #fff !important;
+}
+
+html[data-dark-mode="on"] img,
+html[data-dark-mode="on"] video,
+html[data-dark-mode="on"] picture,
+html[data-dark-mode="on"] canvas,
+html[data-dark-mode="on"] iframe,
+html[data-dark-mode="on"] svg,
+html[data-dark-mode="on"] [style*="background-image"],
+html:not([data-dark-mode]) img,
+html:not([data-dark-mode]) video,
+html:not([data-dark-mode]) picture,
+html:not([data-dark-mode]) canvas,
+html:not([data-dark-mode]) iframe,
+html:not([data-dark-mode]) svg,
+html:not([data-dark-mode]) [style*="background-image"] {
+  filter: invert(1) hue-rotate(180deg) !important;
+  -webkit-filter: invert(1) hue-rotate(180deg) !important;
+}
+
+html[data-dark-mode="off"] {
+  filter: none !important;
+  -webkit-filter: none !important;
+  color-scheme: auto !important;
+  background-color: initial !important;
+}

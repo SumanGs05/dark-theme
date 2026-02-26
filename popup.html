@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=320" />
+  <link rel="stylesheet" href="popup.css" />
+  <title>Universal Dark Mode</title>
+</head>
+<body>
+  <div class="popup">
+    <header class="header">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 2a10 10 0 0 0 0 20V2z" fill="currentColor"/>
+        </svg>
+        <h1>Dark Mode</h1>
+      </div>
+      <span id="status-badge" class="badge badge-on">ON</span>
+    </header>
+
+    <div class="controls">
+      <div class="control-row">
+        <div class="control-label">
+          <span class="label-title">Enable Dark Mode</span>
+          <span class="label-desc">Apply to all websites</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggle-global" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="control-row">
+        <div class="control-label">
+          <span class="label-title">Exclude This Site</span>
+          <span id="current-domain" class="label-desc">—</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggle-whitelist" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>Universal Dark Mode v1.0</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
